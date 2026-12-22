@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Mahler orders 21 and 20 for Ding's modulus-eight indicator Stern series},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Homogeneous and inhomogeneous orders; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Mahler orders 21 and 20 for Ding's\\modulus-eight indicator Stern series}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Ding's Question~5 (arXiv:2612.17056v2, \S13, p.~41), we prove that
+the original modulus-eight indicator Stern series has least homogeneous
+$2$-Mahler order $21$. Three shifts reduce the dimension from $24$ to $21$,
+and signed minors give a minimal equation. Allowing a nonzero rational
+right-hand side lowers the least order to $20$ because the first $21$
+dilations span the constant series.
+\end{abstract}
+
+\section{From kernel rank to scalar order}
+Ding lists the following open problem \cite[\S13, Question~5, p.~41]{ding}.
+\begin{quote}
+``Determine the minimal $2$-Mahler functional equations satisfied by the
+generating functions of $a_m(n)$, $b_2(n)$, and $s_{\rm TM}(n)$, and
+establish their transcendence over $\mathbb Q(x)$ and algebraic independence
+relative to the Stern generating function.''
+\end{quote}
+We answer the equation question for $a_8$. The two orders, $21$ and $20$,
+count successive squarings of the argument. Ding's $2$-kernel rank
+$2\psi(8)=24$ \cite[(10.3), p.~31, and Theorem~7, (10.6), p.~33]{ding}
+measures the dimension of the span over $\mathbb Q$ of the subsequences
+$(a_8(2^e n+r))_{n\ge0}$ with $e\ge0$ and $0\le r<2^e$.
+In a functional equation, coefficients in $\mathbb Q(x)$ allow us to
+identify a coordinate with a shift of another.
+
+\begin{theorem}\label{main}
+Let $a=a_8$ be Ding's sequence \cite[p.~31, (10.1)]{ding} with
+$a(0)=0$, $a(1)=1$ and, for $n\ge1$,
+\[
+ a(2n)=a(n),\qquad a(2n+1)=a(n)+a\bigl(n+\mathbf1_{\{8\nmid a(n)\}}\bigr).
+\]
+For $A(x)=\sum_{n\ge0}a(n)x^n$, the least integer $k\ge0$ for which
+\[
+ \sum_{i=0}^k p_i(x) A(x^{2^i})=0,\qquad p_k\ne0,
+\]
+is $21$, both for $p_i\in\mathbb Q[x]$ in $\mathbb Q[[x]]$ and for
+$p_i\in\mathbb Q(x)$ in $\mathbb Q((x))$. Formula~\eqref{minors}
+gives polynomial coefficients of a minimal equation.
+\end{theorem}
+
+\section{The digit system}
+We specialize Ding's construction \cite[Lemma~8, pp.~31--32, and proof
+of Theorem~7, p.~34]{ding}. For $n\ge1$ let $(u,v)=(a(n),a(n+1))$. Its children at $2n,2n+1$
+are $(u,w),(w,v)$ respectively, where $w=u+v$ if $8\nmid u$ and
+$w=2u$ otherwise. The pair at $1$ is $(1,1)$. Until $8\mid u$,
+at least one entry is odd, since both addition steps are invertible
+modulo two. Once $8\mid u$, both children retain this divisibility
+in their first entry, which evolves independently of the second.
+
+For $8\nmid u$, classify $(u,v)$ modulo eight up to simultaneous
+multiplication by an odd unit. Use blocks $b=0,\ldots,10$ with representatives
+\[
+ (1,0),(1,1),\ldots,(1,7),\quad (2,1),(2,3),(4,1)
+\]
+in that order. Indeed, an odd first entry can be scaled to $1$.
+Otherwise scaling the second entry to $1$ gives first entry $2,6$ or $4$,
+and $(6,1)$ is equivalent to $(2,3)$. Block $11$ collects $8\mid u$.
+
+Index a column $d(n)$ by $0,\ldots,23$. Put $d(0)=e_0$, the first
+unit vector. For positive $n$ store $u,v$ in positions $2b+1,2b+2$
+of the active block, or just $u$ in position $23$ for block $11$.
+All other entries vanish. Define matrices $E,F$ by sending each block
+to the even and odd children above. In block $11$ the respective
+multipliers are $1,2$. Set $Ee_0=e_0$ and $Fe_0=e_3+e_4$.
+For clarity, reducing the two children of each representative gives
+the following destinations.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ b&0&1&2&3&4&5&6&7&8&9&10&11\\\hline
+ E&1&2&3&4&5&6&7&0&9&8&10&11\\
+ F&0&8&6&10&4&9&2&11&3&7&5&11
+\end{array}
+\]
+Thus $d(2n)=Ed(n)$ and $d(2n+1)=Fd(n)$ including at zero.
+For $R(x)=\sum_{n\ge0}d(n)x^n$ and the row $h$ with ones at odd
+indices and zeros elsewhere,
+\[
+ R(x)=(E+xF)R(x^2),\qquad A(x)=hR(x).
+\]
+
+\section{Three shifts and a degree bound}
+Let $U=(R_{17},R_{19},R_{21})^t$, $W=(R_6,R_{14},R_{10})^t$,
+and let $J$ swap the first two entries of a triple. With
+$B=(R_3+R_4,R_{11}+R_{12},R_7+R_8)^t$, the table gives
+\[
+ U(x)=JU(x^2)+xB(x^2),\qquad W(x)=B(x^2)+xJW(x^2).
+\]
+Hence $D(x)=U(x)-xW(x)$ satisfies $D(x)=JD(x^2)$ and $D(0)=0$.
+A least positive exponent with nonzero coefficient would have to equal
+its double. Thus $U=xW$.
+
+Let $K$ select the indices $0,\ldots,16,18,20,22,23$ in that order
+and put $V=KR$. Write $L(x)$ for the insertion matrix restoring
+positions $17,19,21$ as $x$ times positions $6,14,10$, respectively.
+Since $R=L(x)V$,
+\[
+ V(x)=N(x)V(x^2),\qquad A(x)=c(x)V(x),\qquad
+ N(x)=K(E+xF)L(x^2),\quad c(x)=hL(x).
+\]
+In particular $\deg N\le3$ entrywise.
+
+\begin{lemma}\label{coordinates}
+The $21$ entries of $V$ are linearly independent over $\mathbb Q[x]$.
+\end{lemma}
+\begin{proof}
+The finite calculation below gives $\det N(0)\equiv100\pmod{101}$
+and full column rank for the coefficient matrix of
+$x^j V_i$ with $0\le j\le3$, $0\le i\le20$, through degree $100$.
+This excludes every nonzero relation of degree at most three.
+
+For the passage to all degrees we use the section argument of
+Adamczewski and Faverjon \cite[Lemma~6.5, p.~33]{af} with base two and
+matrix degree at most three. Suppose $qV=0$ for a nonzero polynomial row of least possible maximum
+degree $d>3$. Write $qN=r_0(x^2)+xr_1(x^2)$. Separating even and
+odd powers in $(qN)V(x^2)=0$ gives $r_0 V=r_1 V=0$. Both rows have
+degree at most $\lfloor(d+3)/2\rfloor<d$, so both vanish.
+This contradicts invertibility of $N$ over $\mathbb Q(x)$.
+\end{proof}
+
+\section{Recovering the scalar equation}
+Put $t_i=x^{2^i}$. For $s\ge0$ form the $(s+1)\times21$ matrix $O_s(x)$
+with rows
+\[
+ (O_s)_i=c(t_i)N(t_i)\cdots N(t_{s-1})\quad(0\le i\le s),
+\]
+using an empty product for $i=s$. Repeated substitution gives
+$A(t_i)=(O_s)_i V(t_s)$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Independence persists at $x^m$ for every $m\ge1$. Indeed, write a
+polynomial row as $\sum_{r=0}^{m-1} x^r q_r(x^m)$. If it annihilates
+$V(x^m)$, separating exponents modulo $m$ gives $q_rV=0$ for each $r$,
+so Lemma~\ref{coordinates} forces every $q_r=0$.
+Now $\det O_{20}(2)\equiv17\pmod{101}$, as computed below.
+A polynomial relation among $A(t_0),\ldots,A(t_{20})$ would therefore
+give a row annihilating $V(t_{20})$ after multiplication by the invertible
+matrix $O_{20}$. Its coefficients must all vanish.
+
+Delete row $i$ of $O_{21}$ to define
+\begin{equation}\label{minors}
+ p_i(x)=(-1)^i\det O_{21}^{\widehat i}(x)\qquad(0\le i\le21).
+\end{equation}
+Expanding along a copy of any column prepended to $O_{21}$ gives
+$\sum_i p_i(O_{21})_i=0$ because the determinant has two equal columns.
+Multiplying by $V(t_{21})$ gives the asserted equation. Its last
+coefficient is $-\det O_{20}(x)\det N(t_{20})$, nonzero since
+both determinants are nonzero polynomials. Finally, clearing denominators
+in any Laurent series identity over $\mathbb Q(x)$ preserves the nonzero
+last coefficient and yields a power series identity over $\mathbb Q[x]$.
+\end{proof}
+
+\begin{corollary}
+Let $A(x)=\sum_{n\ge0}a(n)x^n$, where $a(0)=0$, $a(1)=1$ and for
+$n\ge1$ we have $a(2n)=a(n)$ and
+$a(2n+1)=a(n)+a(n+\mathbf1_{\{8\nmid a(n)\}})$
+\cite[(10.1), p.~31]{ding}. The least integer
+$k\ge0$ admitting an identity
+\[
+ \sum_{i=0}^k q_i(x)A(x^{2^i})=b(x),\qquad q_k(x)b(x)\ne0,
+\]
+in $\mathbb Q((x))$ with $q_i,b\in\mathbb Q(x)$ is $20$.
+The same minimum holds with $q_i,b\in\mathbb Q[x]$.
+\end{corollary}
+\begin{proof}
+The seed coordinate is $V_0(x)=1$. Write $O=O_{20}(x)$ and let
+$e_0^t$ select the first coordinate. Multiplying the column of the
+first $21$ dilations by $e_0^t\operatorname{adj}(O)$ gives
+$\det(O)V_0(t_{20})=\det(O)\ne0$. This supplies polynomial coefficients.
+
+Conversely, divide any such identity by $b(x)$ and write $r_i=q_i/b$.
+Subtracting the normalized equation at $x^2$ from that at $x$ gives
+a homogeneous equation of order $k+1$ with last coefficient
+$-r_k(x^2)\ne0$. Theorem~\ref{main} gives $k+1\ge21$, which also
+shows that the last entry of the constructed row is nonzero.
+\end{proof}
+
+\newpage
+\section{Finite calculations and proof scope}
+All entries before specialization are integral. For the coefficient
+test, form $M_{n,(j,i)}=[x^{n-j}]V_i$, taking negative indices as zero.
+Use lexicographic column order $(j,i)$ and rows $0\le n\le100$.
+The linked \href{https://github.com/the-omega-institute/trureturing/blob/10faae66ff52d6bccc1261e8edfd1c0fe129fbb2/D5/S1/Recurrence/DingOriginalIndicator/AEightMahlerCertificateData.lean}{\texttt{testIndex} table}
+specifies $84$ rows in order, giving a square submatrix $M_*$.
+Generate $d(0),\ldots,d(100)$ by the two digit maps and take $Kd(n)$.
+For the observation rows start at $O_0=c(2)$, $t=2$.
+Multiply all rows on the right by $N(t)$, replace $t$ by $t^2$, and
+append $c(t)$, repeating twenty times. Gaussian elimination modulo $101$
+gives
+\[
+ \det M_*=61,\quad \det N(0)=100,\quad \det O_{20}(2)=17,\quad
+ t=81,\quad \det N(81)=98.
+\]
+Thus $p_{21}(2)\equiv-17\cdot98\equiv51\pmod{101}$.
+The accompanying \texttt{check.py} reproduces these computations.
+
+\paragraph{Scope.}
+The Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/10faae66ff52d6bccc1261e8edfd1c0fe129fbb2/D5/S1/Recurrence/DingOriginalIndicator/AEightMahlerOrder.lean}{\texttt{ding\_q5\_a\_eight}}
+proves homogeneous minimality over both coefficient rings,
+the signed-minor identity and its nonzero
+last coefficient in Theorem~1. The companion data file supplies
+the coefficient and matrix tables. The proof of Corollary~3 is a
+written deduction. The other series, transcendence and relative
+algebraic independence in Question~5 lie outside this calculation.
+
+\begin{thebibliography}{9}
+\bibitem{af} Boris Adamczewski and Colin Faverjon,
+\emph{M\'ethode de Mahler : relations lin\'eaires, transcendance et
+applications aux nombres automatiques},
+\href{https://arxiv.org/pdf/1508.07158v2}{arXiv:1508.07158v2}
+(28 October 2016).
+\bibitem{ding} Yubo Ding, \emph{Reduction and Complexity of Meta-Automatic
+and Meta-Regular Sequences}, \href{https://arxiv.org/pdf/2612.17056v2}{arXiv:2612.17056v2}
+(11 December 2026), \S\S10 and 13.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

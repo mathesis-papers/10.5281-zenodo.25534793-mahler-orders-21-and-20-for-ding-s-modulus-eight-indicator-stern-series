@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:ding-2026-original-indicator-mahler-order-modulus-eight:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "10faae66ff52d6bccc1261e8edfd1c0fe129fbb2",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/10faae66ff52d6bccc1261e8edfd1c0fe129fbb2/D5/S1/Recurrence/DingOriginalIndicator/AEightMahlerOrder.lean"
+      },
+      "lineage": "collected:ding-2026-original-indicator-mahler-order-modulus-eight:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "ding-2026-original-indicator-mahler-order-modulus-eight",
+      "scope": "in_scope",
+      "statement": "Let $a=a_8$ be Ding's sequence \\cite[p.~31, (10.1)]{ding} with\n$a(0)=0$, $a(1)=1$ and, for $n\\ge1$,\n\\[\n a(2n)=a(n),\\qquad a(2n+1)=a(n)+a\\bigl(n+\\mathbf1_{\\{8\\nmid a(n)\\}}\\bigr).\n\\]\nFor $A(x)=\\sum_{n\\ge0}a(n)x^n$, the least integer $k\\ge0$ for which\n\\[\n \\sum_{i=0}^k p_i(x) A(x^{2^i})=0,\\qquad p_k\\ne0,\n\\]\nis $21$, both for $p_i\\in\\mathbb Q[x]$ in $\\mathbb Q[[x]]$ and for\n$p_i\\in\\mathbb Q(x)$ in $\\mathbb Q((x))$. Formula~\\eqref{minors}\ngives polynomial coefficients of a minimal equation.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Mahler orders 21 and 20 for Ding's modulus-eight indicator Stern series",
+      "toolchain": null,
+      "version": 1,
+      "work": "ding-2026-original-indicator-mahler-order-modulus-eight"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:ding-2026-original-indicator-mahler-order-modulus-eight:1:s2",
+      "kind": "paper",
+      "label": "Lemma",
+      "lean_source": {
+        "revision": "10faae66ff52d6bccc1261e8edfd1c0fe129fbb2",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/10faae66ff52d6bccc1261e8edfd1c0fe129fbb2/D5/S1/Recurrence/DingOriginalIndicator/AEightMahlerOrder.lean"
+      },
+      "lineage": "collected:ding-2026-original-indicator-mahler-order-modulus-eight:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "ding-2026-original-indicator-mahler-order-modulus-eight",
+      "scope": "in_scope",
+      "statement": "The $21$ entries of $V$ are linearly independent over $\\mathbb Q[x]$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Mahler orders 21 and 20 for Ding's modulus-eight indicator Stern series",
+      "toolchain": null,
+      "version": 1,
+      "work": "ding-2026-original-indicator-mahler-order-modulus-eight"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:ding-2026-original-indicator-mahler-order-modulus-eight:1:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "10faae66ff52d6bccc1261e8edfd1c0fe129fbb2",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/10faae66ff52d6bccc1261e8edfd1c0fe129fbb2/D5/S1/Recurrence/DingOriginalIndicator/AEightMahlerOrder.lean"
+      },
+      "lineage": "collected:ding-2026-original-indicator-mahler-order-modulus-eight:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "ding-2026-original-indicator-mahler-order-modulus-eight",
+      "scope": "in_scope",
+      "statement": "Let $A(x)=\\sum_{n\\ge0}a(n)x^n$, where $a(0)=0$, $a(1)=1$ and for\n$n\\ge1$ we have $a(2n)=a(n)$ and\n$a(2n+1)=a(n)+a(n+\\mathbf1_{\\{8\\nmid a(n)\\}})$\n\\cite[(10.1), p.~31]{ding}. The least integer\n$k\\ge0$ admitting an identity\n\\[\n \\sum_{i=0}^k q_i(x)A(x^{2^i})=b(x),\\qquad q_k(x)b(x)\\ne0,\n\\]\nin $\\mathbb Q((x))$ with $q_i,b\\in\\mathbb Q(x)$ is $20$.\nThe same minimum holds with $q_i,b\\in\\mathbb Q[x]$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Mahler orders 21 and 20 for Ding's modulus-eight indicator Stern series",
+      "toolchain": null,
+      "version": 1,
+      "work": "ding-2026-original-indicator-mahler-order-modulus-eight"
+    }
+  ]
+}
